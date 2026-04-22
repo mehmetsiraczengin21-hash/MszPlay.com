@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSZ PLAY - V19 GÜNCEL</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            overflow: hidden; font-family: 'Segoe UI', sans-serif;
+            background: #5394fd;
+        }
+
+        .sky { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+
+        .cloud {
+            position: absolute; background: rgba(255, 255, 255, 0.9);
+            box-shadow: 6px 6px 0px rgba(0,0,0,0.05);
+            animation: moveClouds linear infinite;
+        }
+
+        @keyframes moveClouds {
+            from { transform: translateX(-250px); }
+            to { transform: translateX(calc(100vw + 250px)); }
+        }
+
+        .grass-floor {
+            position: fixed; bottom: 0; width: 100%; height: 22%;
+            background: #4a752c; border-top: 10px solid #3b5d23;
+            z-index: 2;
+        }
+
+        .container {
+            position: relative; z-index: 10;
+            display: flex; flex-direction: column; align-items: center;
+            padding: 40px 20px;
+        }
+
+        .ship-title {
+            font-size: clamp(50px, 12vw, 80px); font-weight: 900;
+            color: #fff; 
+            text-shadow: 8px 8px 0px #000, -2px -2px 0px #000, 2px -2px 0px #000, -2px 2px 0px #000, 2px 2px 0px #000;
+            margin-bottom: 30px; letter-spacing: 5px;
+            text-align: center;
+        }
+
+        .btn-main {
+            width: 100%; max-width: 320px; 
+            background: #888; border: 4px solid #000; 
+            color: #fff; padding: 18px; font-size: 18px; 
+            cursor: pointer; text-transform: uppercase; font-weight: bold;
+            margin-bottom: 15px; text-align: center; text-decoration: none; display: block;
+            box-shadow: inset -4px -4px 0px #444, inset 4px 4px 0px #bbb;
+        }
+        .btn-main:hover { transform: scale(1.05); }
+
+        /* RENK SINIFLARI */
+        .btn-red { background: #ff0000; box-shadow: inset -4px -4px 0px #800, inset 4px 4px 0px #f66; }
+        .btn-green { background: #4a752c; box-shadow: inset -4px -4px 0px #2d461a, inset 4px 4px 0px #70ad45; border: 4px solid #000; color: white; }
+
+        .panel {
+            display: none; width: 100%; max-width: 320px;
+            background: rgba(198, 198, 198, 0.95); border: 4px solid #000;
+            padding: 15px; margin-bottom: 10px; box-sizing: border-box;
+        }
+
+        .sub-btn {
+            width: 100%; background: #ddd; border: 2px solid #555;
+            color: #000; padding: 12px; margin: 5px 0;
+            cursor: pointer; text-align: left; font-size: 15px;
+            text-transform: uppercase; font-weight: bold; display: block; text-decoration: none;
+        }
+
+        .nested-panel { display: none; padding-left: 15px; border-left: 4px solid #4a752c; }
+
+        .dl-link { display: block; color: #000; padding: 10px 0; text-decoration: none; font-size: 14px; border-bottom: 1px solid #aaa; }
+        .dl-link:hover { color: #4a752c; font-weight: bold; }
+
+    </style>
+</head>
+<body>
+
+<div class="sky">
+    <div class="cloud" style="width: 120px; height: 45px; top: 10%; animation-duration: 35s;"></div>
+    <div class="cloud" style="width: 200px; height: 65px; top: 25%; animation-duration: 55s; animation-delay: -5s;"></div>
+    <div class="cloud" style="width: 150px; height: 55px; top: 5%; animation-duration: 45s; animation-delay: -15s;"></div>
+    <div class="grass-floor"></div>
+</div>
+
+<div class="container">
+    <div class="ship-title">MSZ PLAY</div>
+
+    <a href="https://youtube.com/@themszplay?si=mILjpRE6_OTm5lJu" target="_blank" class="btn-main btn-red">YOUTUBE KANALIM</a>
+
+    <button class="btn-main" onclick="toggle('oyunlar-panel')">OYUNLAR</button>
+
+    <div id="oyunlar-panel" class="panel">
+        
+        <button class="sub-btn btn-green" onclick="toggle('ozellikler-panel')">OZELLIKLER</button>
+        <div id="ozellikler-panel" class="nested-panel">
+            <button class="sub-btn" onclick="toggle('mc-ozellik-panel')">MINECRAFT</button>
+            <div id="mc-ozellik-panel" class="nested-panel">
+                <button class="sub-btn" onclick="toggle('mods-panel')">MODLAR</button>
+                <div id="mods-panel" class="nested-panel">
+                    <span class="dl-link" style="color:#666;">YAKINDA...</span>
+                </div>
+                <button class="sub-btn" onclick="toggle('textures-panel')">TEXTURE PACKLER</button>
+                <div id="textures-panel" class="nested-panel">
+                    <a href="https://www.mediafire.com/file/gc89s8fooz3vdct/Actions+Stuff+1.10+(resources).mcpack/file" target="_blank" class="dl-link" style="color:#0000ff; font-weight:bold;">» AS PACK (INDIR)</a>
+                </div>
+            </div>
+        </div>
+
+        <button class="sub-btn btn-green" onclick="toggle('apkler-panel')">APKLER</button>
+        <div id="apkler-panel" class="nested-panel">
+            
+            <button class="sub-btn" onclick="toggle('mc-link-panel')">MINECRAFT</button>
+            <div id="mc-link-panel" class="nested-panel">
+                <a href="https://www.mediafire.com/file/xfxedljvx6dqahw/Patch_12613_Arm64_32.apk/file" target="_blank" class="dl-link" style="color:#0000ff; font-weight:bold;">» MCPE (INDIR)</a>
+                <a href="https://www.mediafire.com/file/kubhqzwcc2lyel5/Minecraft_26.20.24_Original.apk/file" target="_blank" class="dl-link" style="color:#0000ff; font-weight:bold;">» MCPE BETA (INDIR)</a>
+            </div>
+            
+            <button class="sub-btn" onclick="toggle('poppy-panel')">POPPY PLAYTIME</button>
+            <div id="poppy-panel" class="nested-panel">
+                <a href="https://www.mediafire.com/file/4kxu38xa5aao8cq/PPT1_1.0.18_%2528Mod_by_geokar%2529.apk/file" target="_blank" class="dl-link" style="color:#008000; font-weight:bold;">» PPT1 (INDIR)</a>
+                <a href="https://www.mediafire.com/file/apgpnfgcnvg9ra6/PPT2_1.42_(Mod_by_geokar).apk/file" target="_blank" class="dl-link" style="color:#008000; font-weight:bold;">» PPT2 (INDIR)</a>
+                <a href="https://www.mediafire.com/file/302qajtmkt6xjs1/PPT3_1.0.25_%2528Mod_by_geokar%2529.apk/file" target="_blank" class="dl-link" style="color:#008000; font-weight:bold;">» PPT3 (INDIR)</a>
+                <a href="https://www.mediafire.com/file/hpbiu9nf4kukzju/Poppy_Playtime__Chapter_4_1.0.5.apk/file" target="_blank" class="dl-link" style="color:#008000; font-weight:bold;">» PPT4 (INDIR)</a>
+            </div>
+
+            <button class="sub-btn" onclick="toggle('granny-panel')">GRANNY</button>
+            <div id="granny-panel" class="nested-panel">
+                <span class="dl-link" style="color:#666;">YAKINDA...</span>
+            </div>
+
+            <button class="sub-btn" onclick="toggle('other-panel')">DIGER OYUNLAR</button>
+            <div id="other-panel" class="nested-panel">
+                <span class="dl-link" style="color:#666;">YAKINDA...</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggle(id) {
+        var e = document.getElementById(id);
+        e.style.display = (e.style.display == 'block') ? 'none' : 'block';
+    }
+</script>
+
+</body>
+</html>
